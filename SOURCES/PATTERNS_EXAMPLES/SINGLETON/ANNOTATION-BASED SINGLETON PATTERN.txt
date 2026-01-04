@@ -1,0 +1,276 @@
+// ============================================
+// ANNOTATION-BASED SINGLETON PATTERN
+// Same 20 singletons with @Singleton annotation
+// ============================================
+
+package com.patterns.examples.singleton;
+
+import com.patterns.annotations.Singleton;
+import com.patterns.injectors.SingletonInjector;
+
+// -------------------- ALL SINGLETONS WITH @Singleton --------------------
+
+@Singleton
+class DatabaseConnection {
+    private DatabaseConnection() {
+        System.out.println("DatabaseConnection created");
+    }
+    
+    public void connect() {
+        System.out.println("Connected to database");
+    }
+}
+
+@Singleton
+class Logger {
+    private Logger() {
+        System.out.println("Logger created");
+    }
+    
+    public void log(String message) {
+        System.out.println("[LOG] " + message);
+    }
+}
+
+@Singleton
+class ConfigurationManager {
+    private ConfigurationManager() {
+        System.out.println("ConfigurationManager created");
+    }
+    
+    public String getConfig(String key) {
+        return "value";
+    }
+}
+
+@Singleton
+class CacheManager {
+    private CacheManager() {
+        System.out.println("CacheManager created");
+    }
+    
+    public void put(String key, Object value) {
+        System.out.println("Cached: " + key);
+    }
+}
+
+@Singleton
+class ApplicationContext {
+    private ApplicationContext() {
+        System.out.println("ApplicationContext created");
+    }
+    
+    public void initialize() {
+        System.out.println("Context initialized");
+    }
+}
+
+@Singleton
+class SessionManager {
+    private SessionManager() {
+        System.out.println("SessionManager created");
+    }
+    
+    public void createSession(String userId) {
+        System.out.println("Session created for: " + userId);
+    }
+}
+
+@Singleton
+class FileManager {
+    private FileManager() {
+        System.out.println("FileManager created");
+    }
+    
+    public void readFile(String path) {
+        System.out.println("Reading: " + path);
+    }
+}
+
+@Singleton
+class SecurityManager {
+    private SecurityManager() {
+        System.out.println("SecurityManager created");
+    }
+    
+    public boolean authenticate(String token) {
+        return true;
+    }
+}
+
+@Singleton
+class EventBus {
+    private EventBus() {
+        System.out.println("EventBus created");
+    }
+    
+    public void publish(String event) {
+        System.out.println("Event published: " + event);
+    }
+}
+
+@Singleton
+class ThreadPoolManager {
+    private ThreadPoolManager() {
+        System.out.println("ThreadPoolManager created");
+    }
+    
+    public void execute(Runnable task) {
+        System.out.println("Task executed");
+    }
+}
+
+@Singleton
+class MetricsCollector {
+    private MetricsCollector() {
+        System.out.println("MetricsCollector created");
+    }
+    
+    public void recordMetric(String name, double value) {
+        System.out.println("Metric: " + name + " = " + value);
+    }
+}
+
+@Singleton
+class EmailService {
+    private EmailService() {
+        System.out.println("EmailService created");
+    }
+    
+    public void sendEmail(String to, String subject) {
+        System.out.println("Email sent to: " + to);
+    }
+}
+
+@Singleton
+class NotificationService {
+    private NotificationService() {
+        System.out.println("NotificationService created");
+    }
+    
+    public void notify(String message) {
+        System.out.println("Notification: " + message);
+    }
+}
+
+@Singleton
+class ApiClient {
+    private ApiClient() {
+        System.out.println("ApiClient created");
+    }
+    
+    public String get(String endpoint) {
+        return "response";
+    }
+}
+
+@Singleton
+class ImageProcessor {
+    private ImageProcessor() {
+        System.out.println("ImageProcessor created");
+    }
+    
+    public void process(String imagePath) {
+        System.out.println("Processing image: " + imagePath);
+    }
+}
+
+@Singleton
+class PaymentGateway {
+    private PaymentGateway() {
+        System.out.println("PaymentGateway created");
+    }
+    
+    public void processPayment(double amount) {
+        System.out.println("Payment processed: $" + amount);
+    }
+}
+
+@Singleton
+class SearchEngine {
+    private SearchEngine() {
+        System.out.println("SearchEngine created");
+    }
+    
+    public void search(String query) {
+        System.out.println("Searching for: " + query);
+    }
+}
+
+@Singleton
+class AnalyticsService {
+    private AnalyticsService() {
+        System.out.println("AnalyticsService created");
+    }
+    
+    public void trackEvent(String event) {
+        System.out.println("Event tracked: " + event);
+    }
+}
+
+@Singleton
+class ResourceManager {
+    private ResourceManager() {
+        System.out.println("ResourceManager created");
+    }
+    
+    public void allocate(String resource) {
+        System.out.println("Resource allocated: " + resource);
+    }
+}
+
+@Singleton
+class Scheduler {
+    private Scheduler() {
+        System.out.println("Scheduler created");
+    }
+    
+    public void schedule(Runnable task, long delay) {
+        System.out.println("Task scheduled");
+    }
+}
+
+// ============================================
+// MAIN - Using all 20 singletons
+// ============================================
+class AnnotationSingletonMain {
+    public static void main(String[] args) {
+        // Initialize ONCE for ALL singletons
+        SingletonInjector.init("com.patterns.examples.singleton");
+        
+        // Using all singletons (no getInstance() boilerplate!)
+        SingletonInjector.getInstance(DatabaseConnection.class).connect();
+        SingletonInjector.getInstance(Logger.class).log("Application started");
+        SingletonInjector.getInstance(ConfigurationManager.class).getConfig("db.url");
+        SingletonInjector.getInstance(CacheManager.class).put("key1", "value1");
+        SingletonInjector.getInstance(ApplicationContext.class).initialize();
+        
+        SingletonInjector.getInstance(SessionManager.class).createSession("user123");
+        SingletonInjector.getInstance(FileManager.class).readFile("/path/to/file");
+        SingletonInjector.getInstance(SecurityManager.class).authenticate("token123");
+        SingletonInjector.getInstance(EventBus.class).publish("user.login");
+        SingletonInjector.getInstance(ThreadPoolManager.class).execute(() -> System.out.println("Task"));
+        
+        SingletonInjector.getInstance(MetricsCollector.class).recordMetric("requests", 100.0);
+        SingletonInjector.getInstance(EmailService.class).sendEmail("user@test.com", "Welcome");
+        SingletonInjector.getInstance(NotificationService.class).notify("New message");
+        SingletonInjector.getInstance(ApiClient.class).get("/api/users");
+        SingletonInjector.getInstance(ImageProcessor.class).process("image.jpg");
+        
+        SingletonInjector.getInstance(PaymentGateway.class).processPayment(99.99);
+        SingletonInjector.getInstance(SearchEngine.class).search("java singleton");
+        SingletonInjector.getInstance(AnalyticsService.class).trackEvent("page_view");
+        SingletonInjector.getInstance(ResourceManager.class).allocate("memory");
+        SingletonInjector.getInstance(Scheduler.class).schedule(() -> System.out.println("Scheduled"), 1000);
+        
+        // Test singleton property
+        DatabaseConnection db1 = SingletonInjector.getInstance(DatabaseConnection.class);
+        DatabaseConnection db2 = SingletonInjector.getInstance(DatabaseConnection.class);
+        System.out.println("Same instance? " + (db1 == db2)); // Should be true
+        
+        // Bonus: Reset functionality for testing
+        SingletonInjector.resetInstance(DatabaseConnection.class);
+        DatabaseConnection db3 = SingletonInjector.getInstance(DatabaseConnection.class);
+        System.out.println("New instance after reset? " + (db1 != db3)); // Should be true
+    }
+}

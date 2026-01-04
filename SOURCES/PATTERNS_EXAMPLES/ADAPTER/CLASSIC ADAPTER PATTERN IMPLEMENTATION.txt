@@ -1,0 +1,570 @@
+// ============================================
+// CLASSIC ADAPTER PATTERN IMPLEMENTATION
+// Implementing 20 different adapters manually
+// ============================================
+
+// -------------------- Adapter 1: Payment --------------------
+interface PaymentProcessor {
+    void processPayment(double amount);
+}
+
+class PayPal {
+    public void sendMoney(double amount) {
+        System.out.println("PayPal: $" + amount);
+    }
+}
+
+class PayPalAdapter implements PaymentProcessor {
+    private PayPal paypal = new PayPal();
+    
+    @Override
+    public void processPayment(double amount) {
+        paypal.sendMoney(amount);
+    }
+}
+
+// -------------------- Adapter 2: Calculator --------------------
+interface NewCalculator {
+    double add(int a, int b);
+    double multiply(int a, int b);
+    int subtract(int a, int b);
+    double divide(int a, int b);
+}
+
+class OldCalculatorImpl {
+    public int add(int a, int b) { return a + b; }
+    public int multiply(int a, int b) { return a * b; }
+    public int subtract(int a, int b) { return a - b; }
+    public double divide(int a, int b) { return (double) a / b; }
+}
+
+class CalculatorAdapter implements NewCalculator {
+    private OldCalculatorImpl oldCalc = new OldCalculatorImpl();
+    
+    @Override
+    public double add(int a, int b) {
+        return (double) oldCalc.add(a, b);
+    }
+    
+    @Override
+    public double multiply(int a, int b) {
+        return (double) oldCalc.multiply(a, b);
+    }
+    
+    @Override
+    public int subtract(int a, int b) {
+        return oldCalc.subtract(a, b);
+    }
+    
+    @Override
+    public double divide(int a, int b) {
+        return oldCalc.divide(a, b);
+    }
+}
+
+// -------------------- Adapter 3: Email Service --------------------
+interface EmailService {
+    void sendEmail(String to, String subject, String body);
+}
+
+class LegacyMailer {
+    public void send(String recipient, String title, String content) {
+        System.out.println("Email to: " + recipient);
+    }
+}
+
+class EmailAdapter implements EmailService {
+    private LegacyMailer mailer = new LegacyMailer();
+    
+    @Override
+    public void sendEmail(String to, String subject, String body) {
+        mailer.send(to, subject, body);
+    }
+}
+
+// -------------------- Adapter 4: User Authentication --------------------
+interface AuthService {
+    boolean authenticate(String username, String password);
+    void logout(String username);
+}
+
+class OldAuthSystem {
+    public boolean login(String user, String pass) {
+        return user.length() > 0 && pass.length() > 0;
+    }
+    
+    public void signOut(String user) {
+        System.out.println("Logged out: " + user);
+    }
+}
+
+class AuthAdapter implements AuthService {
+    private OldAuthSystem oldAuth = new OldAuthSystem();
+    
+    @Override
+    public boolean authenticate(String username, String password) {
+        return oldAuth.login(username, password);
+    }
+    
+    @Override
+    public void logout(String username) {
+        oldAuth.signOut(username);
+    }
+}
+
+// -------------------- Adapter 5: File Storage --------------------
+interface StorageService {
+    void upload(String filename, byte[] data);
+    byte[] download(String filename);
+}
+
+class LegacyFileSystem {
+    public void writeFile(String name, byte[] content) {
+        System.out.println("Writing: " + name);
+    }
+    
+    public byte[] readFile(String name) {
+        return new byte[0];
+    }
+}
+
+class StorageAdapter implements StorageService {
+    private LegacyFileSystem fs = new LegacyFileSystem();
+    
+    @Override
+    public void upload(String filename, byte[] data) {
+        fs.writeFile(filename, data);
+    }
+    
+    @Override
+    public byte[] download(String filename) {
+        return fs.readFile(filename);
+    }
+}
+
+// -------------------- Adapter 6: Notification --------------------
+interface NotificationService {
+    void notify(String userId, String message);
+}
+
+class OldNotifier {
+    public void pushNotification(String user, String msg) {
+        System.out.println("Notify " + user + ": " + msg);
+    }
+}
+
+class NotificationAdapter implements NotificationService {
+    private OldNotifier notifier = new OldNotifier();
+    
+    @Override
+    public void notify(String userId, String message) {
+        notifier.pushNotification(userId, message);
+    }
+}
+
+// -------------------- Adapter 7: Database Connection --------------------
+interface DatabaseService {
+    void connect(String host, int port);
+    void executeQuery(String sql);
+    void disconnect();
+}
+
+class LegacyDB {
+    public void openConnection(String server, int portNum) {
+        System.out.println("Connected to " + server);
+    }
+    
+    public void runSQL(String query) {
+        System.out.println("Executing: " + query);
+    }
+    
+    public void closeConnection() {
+        System.out.println("Disconnected");
+    }
+}
+
+class DatabaseAdapter implements DatabaseService {
+    private LegacyDB db = new LegacyDB();
+    
+    @Override
+    public void connect(String host, int port) {
+        db.openConnection(host, port);
+    }
+    
+    @Override
+    public void executeQuery(String sql) {
+        db.runSQL(sql);
+    }
+    
+    @Override
+    public void disconnect() {
+        db.closeConnection();
+    }
+}
+
+// -------------------- Adapter 8: Cache Service --------------------
+interface CacheService {
+    void put(String key, Object value);
+    Object get(String key);
+    void clear();
+}
+
+class OldCacheSystem {
+    public void store(String k, Object v) {
+        System.out.println("Cached: " + k);
+    }
+    
+    public Object retrieve(String k) {
+        return null;
+    }
+    
+    public void flush() {
+        System.out.println("Cache cleared");
+    }
+}
+
+class CacheAdapter implements CacheService {
+    private OldCacheSystem cache = new OldCacheSystem();
+    
+    @Override
+    public void put(String key, Object value) {
+        cache.store(key, value);
+    }
+    
+    @Override
+    public Object get(String key) {
+        return cache.retrieve(key);
+    }
+    
+    @Override
+    public void clear() {
+        cache.flush();
+    }
+}
+
+// -------------------- Adapter 9: Logger --------------------
+interface LogService {
+    void log(String level, String message);
+}
+
+class OldLogger {
+    public void writeLog(String severity, String msg) {
+        System.out.println("[" + severity + "] " + msg);
+    }
+}
+
+class LogAdapter implements LogService {
+    private OldLogger logger = new OldLogger();
+    
+    @Override
+    public void log(String level, String message) {
+        logger.writeLog(level, message);
+    }
+}
+
+// -------------------- Adapter 10: SMS Service --------------------
+interface SmsService {
+    void sendSms(String phoneNumber, String text);
+}
+
+class LegacySmsProvider {
+    public void transmit(String phone, String content) {
+        System.out.println("SMS to " + phone);
+    }
+}
+
+class SmsAdapter implements SmsService {
+    private LegacySmsProvider sms = new LegacySmsProvider();
+    
+    @Override
+    public void sendSms(String phoneNumber, String text) {
+        sms.transmit(phoneNumber, text);
+    }
+}
+
+// -------------------- Adapter 11: Search Engine --------------------
+interface SearchService {
+    void search(String query, int maxResults);
+}
+
+class OldSearchEngine {
+    public void find(String term, int limit) {
+        System.out.println("Searching: " + term);
+    }
+}
+
+class SearchAdapter implements SearchService {
+    private OldSearchEngine search = new OldSearchEngine();
+    
+    @Override
+    public void search(String query, int maxResults) {
+        search.find(query, maxResults);
+    }
+}
+
+// -------------------- Adapter 12: Queue Service --------------------
+interface QueueService {
+    void enqueue(String message);
+    String dequeue();
+}
+
+class LegacyQueue {
+    public void add(String msg) {
+        System.out.println("Queued: " + msg);
+    }
+    
+    public String remove() {
+        return "message";
+    }
+}
+
+class QueueAdapter implements QueueService {
+    private LegacyQueue queue = new LegacyQueue();
+    
+    @Override
+    public void enqueue(String message) {
+        queue.add(message);
+    }
+    
+    @Override
+    public String dequeue() {
+        return queue.remove();
+    }
+}
+
+// -------------------- Adapter 13: Image Processor --------------------
+interface ImageService {
+    void resize(String path, int width, int height);
+    void rotate(String path, int degrees);
+}
+
+class OldImageLib {
+    public void changeSize(String file, int w, int h) {
+        System.out.println("Resizing: " + file);
+    }
+    
+    public void turn(String file, int angle) {
+        System.out.println("Rotating: " + file);
+    }
+}
+
+class ImageAdapter implements ImageService {
+    private OldImageLib imageLib = new OldImageLib();
+    
+    @Override
+    public void resize(String path, int width, int height) {
+        imageLib.changeSize(path, width, height);
+    }
+    
+    @Override
+    public void rotate(String path, int degrees) {
+        imageLib.turn(path, degrees);
+    }
+}
+
+// -------------------- Adapter 14: Report Generator --------------------
+interface ReportService {
+    void generateReport(String title, String[] data);
+}
+
+class LegacyReportTool {
+    public void createReport(String name, String[] content) {
+        System.out.println("Report: " + name);
+    }
+}
+
+class ReportAdapter implements ReportService {
+    private LegacyReportTool reporter = new LegacyReportTool();
+    
+    @Override
+    public void generateReport(String title, String[] data) {
+        reporter.createReport(title, data);
+    }
+}
+
+// -------------------- Adapter 15: Translation --------------------
+interface TranslationService {
+    String translate(String text, String fromLang, String toLang);
+}
+
+class OldTranslator {
+    public String convert(String txt, String source, String target) {
+        return "translated: " + txt;
+    }
+}
+
+class TranslationAdapter implements TranslationService {
+    private OldTranslator translator = new OldTranslator();
+    
+    @Override
+    public String translate(String text, String fromLang, String toLang) {
+        return translator.convert(text, fromLang, toLang);
+    }
+}
+
+// -------------------- Adapter 16: Calendar --------------------
+interface CalendarService {
+    void createEvent(String title, String date, String time);
+}
+
+class LegacyCalendar {
+    public void addEvent(String name, String when, String at) {
+        System.out.println("Event: " + name);
+    }
+}
+
+class CalendarAdapter implements CalendarService {
+    private LegacyCalendar calendar = new LegacyCalendar();
+    
+    @Override
+    public void createEvent(String title, String date, String time) {
+        calendar.addEvent(title, date, time);
+    }
+}
+
+// -------------------- Adapter 17: Weather --------------------
+interface WeatherService {
+    double getTemperature(String city);
+}
+
+class OldWeatherAPI {
+    public double fetchTemp(String location) {
+        return 25.5;
+    }
+}
+
+class WeatherAdapter implements WeatherService {
+    private OldWeatherAPI weather = new OldWeatherAPI();
+    
+    @Override
+    public double getTemperature(String city) {
+        return weather.fetchTemp(city);
+    }
+}
+
+// -------------------- Adapter 18: Currency Converter --------------------
+interface CurrencyService {
+    double convert(double amount, String from, String to);
+}
+
+class OldCurrencyAPI {
+    public double exchange(double amt, String fromCurr, String toCurr) {
+        return amt * 1.2;
+    }
+}
+
+class CurrencyAdapter implements CurrencyService {
+    private OldCurrencyAPI converter = new OldCurrencyAPI();
+    
+    @Override
+    public double convert(double amount, String from, String to) {
+        return converter.exchange(amount, from, to);
+    }
+}
+
+// -------------------- Adapter 19: Analytics --------------------
+interface AnalyticsService {
+    void trackEvent(String eventName, String userId);
+}
+
+class LegacyAnalytics {
+    public void recordEvent(String event, String user) {
+        System.out.println("Tracked: " + event);
+    }
+}
+
+class AnalyticsAdapter implements AnalyticsService {
+    private LegacyAnalytics analytics = new LegacyAnalytics();
+    
+    @Override
+    public void trackEvent(String eventName, String userId) {
+        analytics.recordEvent(eventName, userId);
+    }
+}
+
+// -------------------- Adapter 20: Printer --------------------
+interface PrinterService {
+    void print(String document, int copies);
+}
+
+class OldPrinter {
+    public void printDocument(String doc, int num) {
+        System.out.println("Printing " + num + " copies");
+    }
+}
+
+class PrinterAdapter implements PrinterService {
+    private OldPrinter printer = new OldPrinter();
+    
+    @Override
+    public void print(String document, int copies) {
+        printer.printDocument(document, copies);
+    }
+}
+
+// ============================================
+// MAIN - Using all adapters
+// ============================================
+class ClassicAdapterMain {
+    public static void main(String[] args) {
+        PaymentProcessor payment = new PayPalAdapter();
+        payment.processPayment(100.0);
+        
+        NewCalculator calc = new CalculatorAdapter();
+        System.out.println(calc.add(5, 3));
+        
+        EmailService email = new EmailAdapter();
+        email.sendEmail("user@test.com", "Hi", "Body");
+        
+        AuthService auth = new AuthAdapter();
+        auth.authenticate("user", "pass");
+        
+        StorageService storage = new StorageAdapter();
+        storage.upload("file.txt", new byte[0]);
+        
+        NotificationService notif = new NotificationAdapter();
+        notif.notify("user123", "Hello");
+        
+        DatabaseService db = new DatabaseAdapter();
+        db.connect("localhost", 5432);
+        
+        CacheService cache = new CacheAdapter();
+        cache.put("key", "value");
+        
+        LogService logger = new LogAdapter();
+        logger.log("INFO", "Test");
+        
+        SmsService sms = new SmsAdapter();
+        sms.sendSms("+123456", "Hello");
+        
+        SearchService search = new SearchAdapter();
+        search.search("query", 10);
+        
+        QueueService queue = new QueueAdapter();
+        queue.enqueue("msg");
+        
+        ImageService image = new ImageAdapter();
+        image.resize("pic.jpg", 800, 600);
+        
+        ReportService report = new ReportAdapter();
+        report.generateReport("Monthly", new String[]{});
+        
+        TranslationService trans = new TranslationAdapter();
+        trans.translate("Hello", "en", "fr");
+        
+        CalendarService cal = new CalendarAdapter();
+        cal.createEvent("Meeting", "2024-01-01", "10:00");
+        
+        WeatherService weather = new WeatherAdapter();
+        weather.getTemperature("Paris");
+        
+        CurrencyService currency = new CurrencyAdapter();
+        currency.convert(100, "USD", "EUR");
+        
+        AnalyticsService analytics = new AnalyticsAdapter();
+        analytics.trackEvent("click", "user123");
+        
+        PrinterService printer = new PrinterAdapter();
+        printer.print("doc.pdf", 5);
+    }
+}

@@ -1,0 +1,365 @@
+
+// ============================================
+// ANNOTATION-BASED ADAPTER PATTERN
+// Same 20 adapters with minimal code
+// ============================================
+
+package com.patterns.examples;
+
+import com.patterns.annotations.Adapter;
+import com.patterns.annotations.Adapters;
+import com.patterns.injectors.AdapterInjector;
+
+// -------------------- ALL INTERFACES --------------------
+interface PaymentProcessor { void processPayment(double amount); }
+
+interface NewCalculator { 
+    double add(int a, int b);
+    double multiply(int a, int b);
+    int subtract(int a, int b);
+    double divide(int a, int b);
+}
+interface EmailService { void sendEmail(String to, String subject, String body); }
+interface AuthService { 
+    boolean authenticate(String username, String password);
+    void logout(String username);
+}
+interface StorageService { 
+    void upload(String filename, byte[] data);
+    byte[] download(String filename);
+}
+interface NotificationService { void notify(String userId, String message); }
+interface DatabaseService { 
+    void connect(String host, int port);
+    void executeQuery(String sql);
+    void disconnect();
+}
+interface CacheService { 
+    void put(String key, Object value);
+    Object get(String key);
+    void clear();
+}
+interface LogService { void log(String level, String message); }
+interface SmsService { void sendSms(String phoneNumber, String text); }
+interface SearchService { void search(String query, int maxResults); }
+interface QueueService { 
+    void enqueue(String message);
+    String dequeue();
+}
+interface ImageService { 
+    void resize(String path, int width, int height);
+    void rotate(String path, int degrees);
+}
+interface ReportService { void generateReport(String title, String[] data); }
+interface TranslationService { String translate(String text, String fromLang, String toLang); }
+interface CalendarService { void createEvent(String title, String date, String time); }
+interface WeatherService { double getTemperature(String city); }
+interface CurrencyService { double convert(double amount, String from, String to); }
+interface AnalyticsService { void trackEvent(String eventName, String userId); }
+interface PrinterService { void print(String document, int copies); }
+
+// -------------------- ALL LEGACY CLASSES --------------------
+class PayPal {
+    public void sendMoney(double amount) {
+        System.out.println("PayPal: $" + amount);
+    }
+}
+
+class OldCalculatorImpl {
+    public int add(int a, int b) { return a + b; }
+    public int multiply(int a, int b) { return a * b; }
+    public int subtract(int a, int b) { return a - b; }
+    public double divide(int a, int b) { return (double) a / b; }
+}
+
+class LegacyMailer {
+    public void send(String recipient, String title, String content) {
+        System.out.println("Email to: " + recipient);
+    }
+}
+
+class OldAuthSystem {
+    public boolean login(String user, String pass) {
+        return user.length() > 0 && pass.length() > 0;
+    }
+    public void signOut(String user) {
+        System.out.println("Logged out: " + user);
+    }
+}
+
+class LegacyFileSystem {
+    public void writeFile(String name, byte[] content) {
+        System.out.println("Writing: " + name);
+    }
+    public byte[] readFile(String name) {
+        return new byte[0];
+    }
+}
+
+class OldNotifier {
+    public void pushNotification(String user, String msg) {
+        System.out.println("Notify " + user + ": " + msg);
+    }
+}
+
+class LegacyDB {
+    public void openConnection(String server, int portNum) {
+        System.out.println("Connected to " + server);
+    }
+    public void runSQL(String query) {
+        System.out.println("Executing: " + query);
+    }
+    public void closeConnection() {
+        System.out.println("Disconnected");
+    }
+}
+
+class OldCacheSystem {
+    public void store(String k, Object v) {
+        System.out.println("Cached: " + k);
+    }
+    public Object retrieve(String k) {
+        return null;
+    }
+    public void flush() {
+        System.out.println("Cache cleared");
+    }
+}
+
+class OldLogger {
+    public void writeLog(String severity, String msg) {
+        System.out.println("[" + severity + "] " + msg);
+    }
+}
+
+class LegacySmsProvider {
+    public void transmit(String phone, String content) {
+        System.out.println("SMS to " + phone);
+    }
+}
+
+class OldSearchEngine {
+    public void find(String term, int limit) {
+        System.out.println("Searching: " + term);
+    }
+}
+
+class LegacyQueue {
+    public void add(String msg) {
+        System.out.println("Queued: " + msg);
+    }
+    public String remove() {
+        return "message";
+    }
+}
+
+class OldImageLib {
+    public void changeSize(String file, int w, int h) {
+        System.out.println("Resizing: " + file);
+    }
+    public void turn(String file, int angle) {
+        System.out.println("Rotating: " + file);
+    }
+}
+
+class LegacyReportTool {
+    public void createReport(String name, String[] content) {
+        System.out.println("Report: " + name);
+    }
+}
+
+class OldTranslator {
+    public String convert(String txt, String source, String target) {
+        return "translated: " + txt;
+    }
+}
+
+class LegacyCalendar {
+    public void addEvent(String name, String when, String at) {
+        System.out.println("Event: " + name);
+    }
+}
+
+class OldWeatherAPI {
+    public double fetchTemp(String location) {
+        return 25.5;
+    }
+}
+
+class OldCurrencyAPI {
+    public double exchange(double amt, String fromCurr, String toCurr) {
+        return amt * 1.2;
+    }
+}
+
+class LegacyAnalytics {
+    public void recordEvent(String event, String user) {
+        System.out.println("Tracked: " + event);
+    }
+}
+
+class OldPrinter {
+    public void printDocument(String doc, int num) {
+        System.out.println("Printing " + num + " copies");
+    }
+}
+
+// ============================================
+// SINGLE CONFIGURATION CLASS FOR ALL 20 ADAPTERS
+// ============================================
+@Adapters({
+    @Adapter(
+        target = PaymentProcessor.class,
+        sources = {PayPal.class},
+        mappings = {"processPayment(double):PayPal.sendMoney(double)"}
+    ),
+    @Adapter(
+        target = NewCalculator.class,
+        sources = {OldCalculatorImpl.class}
+        // Auto-mapping: add, multiply, subtract, divide
+    ),
+    @Adapter(
+        target = EmailService.class,
+        sources = {LegacyMailer.class},
+        mappings = {"sendEmail(String,String,String):LegacyMailer.send(String,String,String)"}
+    ),
+    @Adapter(
+        target = AuthService.class,
+        sources = {OldAuthSystem.class},
+        mappings = {
+            "authenticate(String,String):OldAuthSystem.login(String,String)",
+            "logout(String):OldAuthSystem.signOut(String)"
+        }
+    ),
+    @Adapter(
+        target = StorageService.class,
+        sources = {LegacyFileSystem.class},
+        mappings = {
+            "upload(String,byte[]):LegacyFileSystem.writeFile(String,byte[])",
+            "download(String):LegacyFileSystem.readFile(String)"
+        }
+    ),
+    @Adapter(
+        target = NotificationService.class,
+        sources = {OldNotifier.class},
+        mappings = {"notify(String,String):OldNotifier.pushNotification(String,String)"}
+    ),
+    @Adapter(
+        target = DatabaseService.class,
+        sources = {LegacyDB.class},
+        mappings = {
+            "connect(String,int):LegacyDB.openConnection(String,int)",
+            "executeQuery(String):LegacyDB.runSQL(String)",
+            "disconnect():LegacyDB.closeConnection()"
+        }
+    ),
+    @Adapter(
+        target = CacheService.class,
+        sources = {OldCacheSystem.class},
+        mappings = {
+            "put(String,Object):OldCacheSystem.store(String,Object)",
+            "get(String):OldCacheSystem.retrieve(String)",
+            "clear():OldCacheSystem.flush()"
+        }
+    ),
+    @Adapter(
+        target = LogService.class,
+        sources = {OldLogger.class},
+        mappings = {"log(String,String):OldLogger.writeLog(String,String)"}
+    ),
+    @Adapter(
+        target = SmsService.class,
+        sources = {LegacySmsProvider.class},
+        mappings = {"sendSms(String,String):LegacySmsProvider.transmit(String,String)"}
+    ),
+    @Adapter(
+        target = SearchService.class,
+        sources = {OldSearchEngine.class},
+        mappings = {"search(String,int):OldSearchEngine.find(String,int)"}
+    ),
+    @Adapter(
+        target = QueueService.class,
+        sources = {LegacyQueue.class},
+        mappings = {
+            "enqueue(String):LegacyQueue.add(String)",
+            "dequeue():LegacyQueue.remove()"
+        }
+    ),
+    @Adapter(
+        target = ImageService.class,
+        sources = {OldImageLib.class},
+        mappings = {
+            "resize(String,int,int):OldImageLib.changeSize(String,int,int)",
+            "rotate(String,int):OldImageLib.turn(String,int)"
+        }
+    ),
+    @Adapter(
+        target = ReportService.class,
+        sources = {LegacyReportTool.class},
+        mappings = {"generateReport(String,String[]):LegacyReportTool.createReport(String,String[])"}
+    ),
+    @Adapter(
+        target = TranslationService.class,
+        sources = {OldTranslator.class},
+        mappings = {"translate(String,String,String):OldTranslator.convert(String,String,String)"}
+    ),
+    @Adapter(
+        target = CalendarService.class,
+        sources = {LegacyCalendar.class},
+        mappings = {"createEvent(String,String,String):LegacyCalendar.addEvent(String,String,String)"}
+    ),
+    @Adapter(
+        target = WeatherService.class,
+        sources = {OldWeatherAPI.class},
+        mappings = {"getTemperature(String):OldWeatherAPI.fetchTemp(String)"}
+    ),
+    @Adapter(
+        target = CurrencyService.class,
+        sources = {OldCurrencyAPI.class},
+        mappings = {"convert(double,String,String):OldCurrencyAPI.exchange(double,String,String)"}
+    ),
+    @Adapter(
+        target = AnalyticsService.class,
+        sources = {LegacyAnalytics.class},
+        mappings = {"trackEvent(String,String):LegacyAnalytics.recordEvent(String,String)"}
+    ),
+    @Adapter(
+        target = PrinterService.class,
+        sources = {OldPrinter.class},
+        mappings = {"print(String,int):OldPrinter.printDocument(String,int)"}
+    )
+})
+public class AdapterConfig {}
+
+// ============================================
+// MAIN - Using all adapters
+// ============================================
+class AnnotationAdapterMain {
+    public static void main(String[] args) {
+        // Initialize ONCE for ALL adapters
+        AdapterInjector.init("com.patterns.examples");
+        
+        // Get and use all 20 adapters
+        AdapterInjector.getAdapter(PaymentProcessor.class).processPayment(100.0);
+        System.out.println(AdapterInjector.getAdapter(NewCalculator.class).add(5, 3));
+        AdapterInjector.getAdapter(EmailService.class).sendEmail("user@test.com", "Hi", "Body");
+        AdapterInjector.getAdapter(AuthService.class).authenticate("user", "pass");
+        AdapterInjector.getAdapter(StorageService.class).upload("file.txt", new byte[0]);
+        AdapterInjector.getAdapter(NotificationService.class).notify("user123", "Hello");
+        AdapterInjector.getAdapter(DatabaseService.class).connect("localhost", 5432);
+        AdapterInjector.getAdapter(CacheService.class).put("key", "value");
+        AdapterInjector.getAdapter(LogService.class).log("INFO", "Test");
+        AdapterInjector.getAdapter(SmsService.class).sendSms("+123456", "Hello");
+        AdapterInjector.getAdapter(SearchService.class).search("query", 10);
+        AdapterInjector.getAdapter(QueueService.class).enqueue("msg");
+        AdapterInjector.getAdapter(ImageService.class).resize("pic.jpg", 800, 600);
+        AdapterInjector.getAdapter(ReportService.class).generateReport("Monthly", new String[]{});
+        AdapterInjector.getAdapter(TranslationService.class).translate("Hello", "en", "fr");
+        AdapterInjector.getAdapter(CalendarService.class).createEvent("Meeting", "2024-01-01", "10:00");
+        AdapterInjector.getAdapter(WeatherService.class).getTemperature("Paris");
+        AdapterInjector.getAdapter(CurrencyService.class).convert(100, "USD", "EUR");
+        AdapterInjector.getAdapter(AnalyticsService.class).trackEvent("click", "user123");
+        AdapterInjector.getAdapter(PrinterService.class).print("doc.pdf", 5);
+    }
+}
+________________________________________________________

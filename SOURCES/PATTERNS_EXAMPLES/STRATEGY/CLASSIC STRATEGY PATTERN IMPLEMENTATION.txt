@@ -1,0 +1,608 @@
+// ============================================
+// CLASSIC STRATEGY PATTERN IMPLEMENTATION
+// Implementing 20 different strategies manually
+// ============================================
+
+// -------------------- Strategy 1: Compression --------------------
+interface CompressionStrategy {
+    void compress(String file);
+}
+
+class ZipCompression implements CompressionStrategy {
+    private int level;
+    public ZipCompression(int level) { this.level = level; }
+    @Override
+    public void compress(String file) {
+        System.out.println("ZIP: " + file + " level " + level);
+    }
+}
+
+class RarCompression implements CompressionStrategy {
+    @Override
+    public void compress(String file) {
+        System.out.println("RAR: " + file);
+    }
+}
+
+class GzipCompression implements CompressionStrategy {
+    @Override
+    public void compress(String file) {
+        System.out.println("GZIP: " + file);
+    }
+}
+
+// Context class
+class CompressionContext {
+    private CompressionStrategy strategy;
+    
+    public void setStrategy(CompressionStrategy strategy) {
+        this.strategy = strategy;
+    }
+    
+    public void compress(String file) {
+        strategy.compress(file);
+    }
+}
+
+// -------------------- Strategy 2: Payment --------------------
+interface PaymentStrategy {
+    void pay(double amount);
+}
+
+class CreditCardPayment implements PaymentStrategy {
+    private String cardNumber;
+    public CreditCardPayment(String cardNumber) { this.cardNumber = cardNumber; }
+    @Override
+    public void pay(double amount) {
+        System.out.println("Credit Card: $" + amount);
+    }
+}
+
+class PayPalPayment implements PaymentStrategy {
+    private String email;
+    public PayPalPayment(String email) { this.email = email; }
+    @Override
+    public void pay(double amount) {
+        System.out.println("PayPal: $" + amount);
+    }
+}
+
+class BitcoinPayment implements PaymentStrategy {
+    @Override
+    public void pay(double amount) {
+        System.out.println("Bitcoin: $" + amount);
+    }
+}
+
+class PaymentContext {
+    private PaymentStrategy strategy;
+    public void setStrategy(PaymentStrategy strategy) { this.strategy = strategy; }
+    public void pay(double amount) { strategy.pay(amount); }
+}
+
+// -------------------- Strategy 3: Sorting --------------------
+interface SortStrategy {
+    void sort(int[] array);
+}
+
+class QuickSort implements SortStrategy {
+    @Override
+    public void sort(int[] array) {
+        System.out.println("QuickSort applied");
+    }
+}
+
+class MergeSort implements SortStrategy {
+    @Override
+    public void sort(int[] array) {
+        System.out.println("MergeSort applied");
+    }
+}
+
+class BubbleSort implements SortStrategy {
+    @Override
+    public void sort(int[] array) {
+        System.out.println("BubbleSort applied");
+    }
+}
+
+class SortContext {
+    private SortStrategy strategy;
+    public void setStrategy(SortStrategy strategy) { this.strategy = strategy; }
+    public void sort(int[] array) { strategy.sort(array); }
+}
+
+// -------------------- Strategy 4: Encryption --------------------
+interface EncryptionStrategy {
+    String encrypt(String data);
+}
+
+class AESEncryption implements EncryptionStrategy {
+    @Override
+    public String encrypt(String data) {
+        return "AES:" + data;
+    }
+}
+
+class RSAEncryption implements EncryptionStrategy {
+    @Override
+    public String encrypt(String data) {
+        return "RSA:" + data;
+    }
+}
+
+class DESEncryption implements EncryptionStrategy {
+    @Override
+    public String encrypt(String data) {
+        return "DES:" + data;
+    }
+}
+
+class EncryptionContext {
+    private EncryptionStrategy strategy;
+    public void setStrategy(EncryptionStrategy strategy) { this.strategy = strategy; }
+    public String encrypt(String data) { return strategy.encrypt(data); }
+}
+
+// -------------------- Strategy 5: Shipping --------------------
+interface ShippingStrategy {
+    double calculateCost(double weight);
+}
+
+class StandardShipping implements ShippingStrategy {
+    @Override
+    public double calculateCost(double weight) {
+        return weight * 2.0;
+    }
+}
+
+class ExpressShipping implements ShippingStrategy {
+    @Override
+    public double calculateCost(double weight) {
+        return weight * 5.0;
+    }
+}
+
+class OvernightShipping implements ShippingStrategy {
+    @Override
+    public double calculateCost(double weight) {
+        return weight * 10.0;
+    }
+}
+
+class ShippingContext {
+    private ShippingStrategy strategy;
+    public void setStrategy(ShippingStrategy strategy) { this.strategy = strategy; }
+    public double calculateCost(double weight) { return strategy.calculateCost(weight); }
+}
+
+// -------------------- Strategy 6: Discount --------------------
+interface DiscountStrategy {
+    double applyDiscount(double price);
+}
+
+class NoDiscount implements DiscountStrategy {
+    @Override
+    public double applyDiscount(double price) {
+        return price;
+    }
+}
+
+class PercentageDiscount implements DiscountStrategy {
+    private double percentage;
+    public PercentageDiscount(double percentage) { this.percentage = percentage; }
+    @Override
+    public double applyDiscount(double price) {
+        return price * (1 - percentage / 100);
+    }
+}
+
+class FixedDiscount implements DiscountStrategy {
+    private double amount;
+    public FixedDiscount(double amount) { this.amount = amount; }
+    @Override
+    public double applyDiscount(double price) {
+        return Math.max(0, price - amount);
+    }
+}
+
+class DiscountContext {
+    private DiscountStrategy strategy;
+    public void setStrategy(DiscountStrategy strategy) { this.strategy = strategy; }
+    public double applyDiscount(double price) { return strategy.applyDiscount(price); }
+}
+
+// -------------------- Strategy 7: Logging --------------------
+interface LoggingStrategy {
+    void log(String message);
+}
+
+class ConsoleLogger implements LoggingStrategy {
+    @Override
+    public void log(String message) {
+        System.out.println("[CONSOLE] " + message);
+    }
+}
+
+class FileLogger implements LoggingStrategy {
+    @Override
+    public void log(String message) {
+        System.out.println("[FILE] " + message);
+    }
+}
+
+class DatabaseLogger implements LoggingStrategy {
+    @Override
+    public void log(String message) {
+        System.out.println("[DB] " + message);
+    }
+}
+
+class LoggingContext {
+    private LoggingStrategy strategy;
+    public void setStrategy(LoggingStrategy strategy) { this.strategy = strategy; }
+    public void log(String message) { strategy.log(message); }
+}
+
+// -------------------- Strategy 8: Validation --------------------
+interface ValidationStrategy {
+    boolean validate(String input);
+}
+
+class EmailValidation implements ValidationStrategy {
+    @Override
+    public boolean validate(String input) {
+        return input.contains("@");
+    }
+}
+
+class PhoneValidation implements ValidationStrategy {
+    @Override
+    public boolean validate(String input) {
+        return input.matches("\\d{10}");
+    }
+}
+
+class PasswordValidation implements ValidationStrategy {
+    @Override
+    public boolean validate(String input) {
+        return input.length() >= 8;
+    }
+}
+
+class ValidationContext {
+    private ValidationStrategy strategy;
+    public void setStrategy(ValidationStrategy strategy) { this.strategy = strategy; }
+    public boolean validate(String input) { return strategy.validate(input); }
+}
+
+// -------------------- Strategy 9: Routing --------------------
+interface RoutingStrategy {
+    String findRoute(String from, String to);
+}
+
+class ShortestRoute implements RoutingStrategy {
+    @Override
+    public String findRoute(String from, String to) {
+        return "Shortest: " + from + " -> " + to;
+    }
+}
+
+class FastestRoute implements RoutingStrategy {
+    @Override
+    public String findRoute(String from, String to) {
+        return "Fastest: " + from + " -> " + to;
+    }
+}
+
+class ScenicRoute implements RoutingStrategy {
+    @Override
+    public String findRoute(String from, String to) {
+        return "Scenic: " + from + " -> " + to;
+    }
+}
+
+class RoutingContext {
+    private RoutingStrategy strategy;
+    public void setStrategy(RoutingStrategy strategy) { this.strategy = strategy; }
+    public String findRoute(String from, String to) { return strategy.findRoute(from, to); }
+}
+
+// -------------------- Strategy 10: Rendering --------------------
+interface RenderStrategy {
+    void render(String content);
+}
+
+class HTMLRenderer implements RenderStrategy {
+    @Override
+    public void render(String content) {
+        System.out.println("<html>" + content + "</html>");
+    }
+}
+
+class MarkdownRenderer implements RenderStrategy {
+    @Override
+    public void render(String content) {
+        System.out.println("# " + content);
+    }
+}
+
+class PlainTextRenderer implements RenderStrategy {
+    @Override
+    public void render(String content) {
+        System.out.println(content);
+    }
+}
+
+class RenderContext {
+    private RenderStrategy strategy;
+    public void setStrategy(RenderStrategy strategy) { this.strategy = strategy; }
+    public void render(String content) { strategy.render(content); }
+}
+
+// -------------------- Strategy 11: Cache --------------------
+interface CacheStrategy {
+    void cache(String key, Object value);
+}
+
+class LRUCache implements CacheStrategy {
+    @Override
+    public void cache(String key, Object value) {
+        System.out.println("LRU caching: " + key);
+    }
+}
+
+class FIFOCache implements CacheStrategy {
+    @Override
+    public void cache(String key, Object value) {
+        System.out.println("FIFO caching: " + key);
+    }
+}
+
+class LFUCache implements CacheStrategy {
+    @Override
+    public void cache(String key, Object value) {
+        System.out.println("LFU caching: " + key);
+    }
+}
+
+class CacheContext {
+    private CacheStrategy strategy;
+    public void setStrategy(CacheStrategy strategy) { this.strategy = strategy; }
+    public void cache(String key, Object value) { strategy.cache(key, value); }
+}
+
+// -------------------- Strategy 12: Notification --------------------
+interface NotificationStrategy {
+    void send(String message);
+}
+
+class EmailNotification implements NotificationStrategy {
+    @Override
+    public void send(String message) {
+        System.out.println("Email: " + message);
+    }
+}
+
+class SMSNotification implements NotificationStrategy {
+    @Override
+    public void send(String message) {
+        System.out.println("SMS: " + message);
+    }
+}
+
+class PushNotification implements NotificationStrategy {
+    @Override
+    public void send(String message) {
+        System.out.println("Push: " + message);
+    }
+}
+
+class NotificationContext {
+    private NotificationStrategy strategy;
+    public void setStrategy(NotificationStrategy strategy) { this.strategy = strategy; }
+    public void send(String message) { strategy.send(message); }
+}
+
+// -------------------- Strategy 13: Search --------------------
+interface SearchStrategy {
+    int search(int[] array, int target);
+}
+
+class LinearSearch implements SearchStrategy {
+    @Override
+    public int search(int[] array, int target) {
+        System.out.println("Linear search");
+        return -1;
+    }
+}
+
+class BinarySearch implements SearchStrategy {
+    @Override
+    public int search(int[] array, int target) {
+        System.out.println("Binary search");
+        return -1;
+    }
+}
+
+class InterpolationSearch implements SearchStrategy {
+    @Override
+    public int search(int[] array, int target) {
+        System.out.println("Interpolation search");
+        return -1;
+    }
+}
+
+class SearchContext {
+    private SearchStrategy strategy;
+    public void setStrategy(SearchStrategy strategy) { this.strategy = strategy; }
+    public int search(int[] array, int target) { return strategy.search(array, target); }
+}
+
+// -------------------- Strategy 14: Authentication --------------------
+interface AuthStrategy {
+    boolean authenticate(String credentials);
+}
+
+class BasicAuth implements AuthStrategy {
+    @Override
+    public boolean authenticate(String credentials) {
+        System.out.println("Basic auth");
+        return true;
+    }
+}
+
+class OAuth2Auth implements AuthStrategy {
+    @Override
+    public boolean authenticate(String credentials) {
+        System.out.println("OAuth2 auth");
+        return true;
+    }
+}
+
+class JWTAuth implements AuthStrategy {
+    @Override
+    public boolean authenticate(String credentials) {
+        System.out.println("JWT auth");
+        return true;
+    }
+}
+
+class AuthContext {
+    private AuthStrategy strategy;
+    public void setStrategy(AuthStrategy strategy) { this.strategy = strategy; }
+    public boolean authenticate(String credentials) { return strategy.authenticate(credentials); }
+}
+
+// ============================================
+// MAIN - Using all 20 strategy families
+// ============================================
+class ClassicStrategyMain {
+    public static void main(String[] args) {
+        // 1. Compression (3 strategies)
+        CompressionContext compression = new CompressionContext();
+        compression.setStrategy(new ZipCompression(5));
+        compression.compress("file.zip");
+        compression.setStrategy(new RarCompression());
+        compression.compress("file.rar");
+        compression.setStrategy(new GzipCompression());
+        compression.compress("file.gz");
+        
+        // 2. Payment (3 strategies)
+        PaymentContext payment = new PaymentContext();
+        payment.setStrategy(new CreditCardPayment("1234"));
+        payment.pay(100.0);
+        payment.setStrategy(new PayPalPayment("user@email.com"));
+        payment.pay(200.0);
+        payment.setStrategy(new BitcoinPayment());
+        payment.pay(300.0);
+        
+        // 3. Sorting (3 strategies)
+        SortContext sort = new SortContext();
+        sort.setStrategy(new QuickSort());
+        sort.sort(new int[]{3,1,2});
+        sort.setStrategy(new MergeSort());
+        sort.sort(new int[]{5,2,8});
+        sort.setStrategy(new BubbleSort());
+        sort.sort(new int[]{9,1,4});
+        
+        // 4. Encryption (3 strategies)
+        EncryptionContext encryption = new EncryptionContext();
+        encryption.setStrategy(new AESEncryption());
+        encryption.encrypt("secret");
+        encryption.setStrategy(new RSAEncryption());
+        encryption.encrypt("data");
+        encryption.setStrategy(new DESEncryption());
+        encryption.encrypt("info");
+        
+        // 5. Shipping (3 strategies)
+        ShippingContext shipping = new ShippingContext();
+        shipping.setStrategy(new StandardShipping());
+        shipping.calculateCost(10.0);
+        shipping.setStrategy(new ExpressShipping());
+        shipping.calculateCost(10.0);
+        shipping.setStrategy(new OvernightShipping());
+        shipping.calculateCost(10.0);
+        
+        // 6. Discount (3 strategies)
+        DiscountContext discount = new DiscountContext();
+        discount.setStrategy(new NoDiscount());
+        discount.applyDiscount(100.0);
+        discount.setStrategy(new PercentageDiscount(10));
+        discount.applyDiscount(100.0);
+        discount.setStrategy(new FixedDiscount(20));
+        discount.applyDiscount(100.0);
+        
+        // 7. Logging (3 strategies)
+        LoggingContext logging = new LoggingContext();
+        logging.setStrategy(new ConsoleLogger());
+        logging.log("Info");
+        logging.setStrategy(new FileLogger());
+        logging.log("Warning");
+        logging.setStrategy(new DatabaseLogger());
+        logging.log("Error");
+        
+        // 8. Validation (3 strategies)
+        ValidationContext validation = new ValidationContext();
+        validation.setStrategy(new EmailValidation());
+        validation.validate("test@email.com");
+        validation.setStrategy(new PhoneValidation());
+        validation.validate("1234567890");
+        validation.setStrategy(new PasswordValidation());
+        validation.validate("pass1234");
+        
+        // 9. Routing (3 strategies)
+        RoutingContext routing = new RoutingContext();
+        routing.setStrategy(new ShortestRoute());
+        routing.findRoute("A", "B");
+        routing.setStrategy(new FastestRoute());
+        routing.findRoute("A", "B");
+        routing.setStrategy(new ScenicRoute());
+        routing.findRoute("A", "B");
+        
+        // 10. Rendering (3 strategies)
+        RenderContext render = new RenderContext();
+        render.setStrategy(new HTMLRenderer());
+        render.render("Hello");
+        render.setStrategy(new MarkdownRenderer());
+        render.render("Hello");
+        render.setStrategy(new PlainTextRenderer());
+        render.render("Hello");
+        
+        // 11. Cache (3 strategies)
+        CacheContext cache = new CacheContext();
+        cache.setStrategy(new LRUCache());
+        cache.cache("key1", "value1");
+        cache.setStrategy(new FIFOCache());
+        cache.cache("key2", "value2");
+        cache.setStrategy(new LFUCache());
+        cache.cache("key3", "value3");
+        
+        // 12. Notification (3 strategies)
+        NotificationContext notif = new NotificationContext();
+        notif.setStrategy(new EmailNotification());
+        notif.send("Message");
+        notif.setStrategy(new SMSNotification());
+        notif.send("Alert");
+        notif.setStrategy(new PushNotification());
+        notif.send("Update");
+        
+        // 13. Search (3 strategies)
+        SearchContext search = new SearchContext();
+        search.setStrategy(new LinearSearch());
+        search.search(new int[]{1,2,3}, 2);
+        search.setStrategy(new BinarySearch());
+        search.search(new int[]{1,2,3}, 2);
+        search.setStrategy(new InterpolationSearch());
+        search.search(new int[]{1,2,3}, 2);
+        
+        // 14. Authentication (3 strategies)
+        AuthContext auth = new AuthContext();
+        auth.setStrategy(new BasicAuth());
+        auth.authenticate("user:pass");
+        auth.setStrategy(new OAuth2Auth());
+        auth.authenticate("token");
+        auth.setStrategy(new JWTAuth());
+        auth.authenticate("jwt-token");
+    }
+}

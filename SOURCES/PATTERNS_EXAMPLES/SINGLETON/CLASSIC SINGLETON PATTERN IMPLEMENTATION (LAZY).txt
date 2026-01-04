@@ -1,0 +1,441 @@
+// ============================================
+// CLASSIC SINGLETON PATTERN IMPLEMENTATION (LAZY)
+// Implementing 20 different singletons manually
+// ============================================
+
+// -------------------- Singleton 1: Database Connection --------------------
+class DatabaseConnection {
+    private static DatabaseConnection instance = null;
+    
+    private DatabaseConnection() {
+        System.out.println("DatabaseConnection created");
+    }
+    
+    public static DatabaseConnection getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConnection();
+        }
+        return instance;
+    }
+    
+    public void connect() {
+        System.out.println("Connected to database");
+    }
+}
+
+// -------------------- Singleton 2: Logger --------------------
+class Logger {
+    private static Logger instance = null;
+    
+    private Logger() {
+        System.out.println("Logger created");
+    }
+    
+    public static Logger getInstance() {
+        if (instance == null) {
+            instance = new Logger();
+        }
+        return instance;
+    }
+    
+    public void log(String message) {
+        System.out.println("[LOG] " + message);
+    }
+}
+
+// -------------------- Singleton 3: Configuration Manager --------------------
+class ConfigurationManager {
+    private static ConfigurationManager instance = null;
+    
+    private ConfigurationManager() {
+        System.out.println("ConfigurationManager created");
+    }
+    
+    public static ConfigurationManager getInstance() {
+        if (instance == null) {
+            instance = new ConfigurationManager();
+        }
+        return instance;
+    }
+    
+    public String getConfig(String key) {
+        return "value";
+    }
+}
+
+// -------------------- Singleton 4: Cache Manager --------------------
+class CacheManager {
+    private static CacheManager instance = null;
+    
+    private CacheManager() {
+        System.out.println("CacheManager created");
+    }
+    
+    public static CacheManager getInstance() {
+        if (instance == null) {
+            instance = new CacheManager();
+        }
+        return instance;
+    }
+    
+    public void put(String key, Object value) {
+        System.out.println("Cached: " + key);
+    }
+}
+
+// -------------------- Singleton 5: Application Context --------------------
+class ApplicationContext {
+    private static ApplicationContext instance = null;
+    
+    private ApplicationContext() {
+        System.out.println("ApplicationContext created");
+    }
+    
+    public static ApplicationContext getInstance() {
+        if (instance == null) {
+            instance = new ApplicationContext();
+        }
+        return instance;
+    }
+    
+    public void initialize() {
+        System.out.println("Context initialized");
+    }
+}
+
+// -------------------- Singleton 6: Session Manager --------------------
+class SessionManager {
+    private static SessionManager instance = null;
+    
+    private SessionManager() {
+        System.out.println("SessionManager created");
+    }
+    
+    public static SessionManager getInstance() {
+        if (instance == null) {
+            instance = new SessionManager();
+        }
+        return instance;
+    }
+    
+    public void createSession(String userId) {
+        System.out.println("Session created for: " + userId);
+    }
+}
+
+// -------------------- Singleton 7: File Manager --------------------
+class FileManager {
+    private static FileManager instance = null;
+    
+    private FileManager() {
+        System.out.println("FileManager created");
+    }
+    
+    public static FileManager getInstance() {
+        if (instance == null) {
+            instance = new FileManager();
+        }
+        return instance;
+    }
+    
+    public void readFile(String path) {
+        System.out.println("Reading: " + path);
+    }
+}
+
+// -------------------- Singleton 8: Security Manager --------------------
+class SecurityManager {
+    private static SecurityManager instance = null;
+    
+    private SecurityManager() {
+        System.out.println("SecurityManager created");
+    }
+    
+    public static SecurityManager getInstance() {
+        if (instance == null) {
+            instance = new SecurityManager();
+        }
+        return instance;
+    }
+    
+    public boolean authenticate(String token) {
+        return true;
+    }
+}
+
+// -------------------- Singleton 9: Event Bus --------------------
+class EventBus {
+    private static EventBus instance = null;
+    
+    private EventBus() {
+        System.out.println("EventBus created");
+    }
+    
+    public static EventBus getInstance() {
+        if (instance == null) {
+            instance = new EventBus();
+        }
+        return instance;
+    }
+    
+    public void publish(String event) {
+        System.out.println("Event published: " + event);
+    }
+}
+
+// -------------------- Singleton 10: Thread Pool --------------------
+class ThreadPoolManager {
+    private static ThreadPoolManager instance = null;
+    
+    private ThreadPoolManager() {
+        System.out.println("ThreadPoolManager created");
+    }
+    
+    public static ThreadPoolManager getInstance() {
+        if (instance == null) {
+            instance = new ThreadPoolManager();
+        }
+        return instance;
+    }
+    
+    public void execute(Runnable task) {
+        System.out.println("Task executed");
+    }
+}
+
+// -------------------- Singleton 11: Metrics Collector --------------------
+class MetricsCollector {
+    private static MetricsCollector instance = null;
+    
+    private MetricsCollector() {
+        System.out.println("MetricsCollector created");
+    }
+    
+    public static MetricsCollector getInstance() {
+        if (instance == null) {
+            instance = new MetricsCollector();
+        }
+        return instance;
+    }
+    
+    public void recordMetric(String name, double value) {
+        System.out.println("Metric: " + name + " = " + value);
+    }
+}
+
+// -------------------- Singleton 12: Email Service --------------------
+class EmailService {
+    private static EmailService instance = null;
+    
+    private EmailService() {
+        System.out.println("EmailService created");
+    }
+    
+    public static EmailService getInstance() {
+        if (instance == null) {
+            instance = new EmailService();
+        }
+        return instance;
+    }
+    
+    public void sendEmail(String to, String subject) {
+        System.out.println("Email sent to: " + to);
+    }
+}
+
+// -------------------- Singleton 13: Notification Service --------------------
+class NotificationService {
+    private static NotificationService instance = null;
+    
+    private NotificationService() {
+        System.out.println("NotificationService created");
+    }
+    
+    public static NotificationService getInstance() {
+        if (instance == null) {
+            instance = new NotificationService();
+        }
+        return instance;
+    }
+    
+    public void notify(String message) {
+        System.out.println("Notification: " + message);
+    }
+}
+
+// -------------------- Singleton 14: API Client --------------------
+class ApiClient {
+    private static ApiClient instance = null;
+    
+    private ApiClient() {
+        System.out.println("ApiClient created");
+    }
+    
+    public static ApiClient getInstance() {
+        if (instance == null) {
+            instance = new ApiClient();
+        }
+        return instance;
+    }
+    
+    public String get(String endpoint) {
+        return "response";
+    }
+}
+
+// -------------------- Singleton 15: Image Processor --------------------
+class ImageProcessor {
+    private static ImageProcessor instance = null;
+    
+    private ImageProcessor() {
+        System.out.println("ImageProcessor created");
+    }
+    
+    public static ImageProcessor getInstance() {
+        if (instance == null) {
+            instance = new ImageProcessor();
+        }
+        return instance;
+    }
+    
+    public void process(String imagePath) {
+        System.out.println("Processing image: " + imagePath);
+    }
+}
+
+// -------------------- Singleton 16: Payment Gateway --------------------
+class PaymentGateway {
+    private static PaymentGateway instance = null;
+    
+    private PaymentGateway() {
+        System.out.println("PaymentGateway created");
+    }
+    
+    public static PaymentGateway getInstance() {
+        if (instance == null) {
+            instance = new PaymentGateway();
+        }
+        return instance;
+    }
+    
+    public void processPayment(double amount) {
+        System.out.println("Payment processed: $" + amount);
+    }
+}
+
+// -------------------- Singleton 17: Search Engine --------------------
+class SearchEngine {
+    private static SearchEngine instance = null;
+    
+    private SearchEngine() {
+        System.out.println("SearchEngine created");
+    }
+    
+    public static SearchEngine getInstance() {
+        if (instance == null) {
+            instance = new SearchEngine();
+        }
+        return instance;
+    }
+    
+    public void search(String query) {
+        System.out.println("Searching for: " + query);
+    }
+}
+
+// -------------------- Singleton 18: Analytics Service --------------------
+class AnalyticsService {
+    private static AnalyticsService instance = null;
+    
+    private AnalyticsService() {
+        System.out.println("AnalyticsService created");
+    }
+    
+    public static AnalyticsService getInstance() {
+        if (instance == null) {
+            instance = new AnalyticsService();
+        }
+        return instance;
+    }
+    
+    public void trackEvent(String event) {
+        System.out.println("Event tracked: " + event);
+    }
+}
+
+// -------------------- Singleton 19: Resource Manager --------------------
+class ResourceManager {
+    private static ResourceManager instance = null;
+    
+    private ResourceManager() {
+        System.out.println("ResourceManager created");
+    }
+    
+    public static ResourceManager getInstance() {
+        if (instance == null) {
+            instance = new ResourceManager();
+        }
+        return instance;
+    }
+    
+    public void allocate(String resource) {
+        System.out.println("Resource allocated: " + resource);
+    }
+}
+
+// -------------------- Singleton 20: Scheduler --------------------
+class Scheduler {
+    private static Scheduler instance = null;
+    
+    private Scheduler() {
+        System.out.println("Scheduler created");
+    }
+    
+    public static Scheduler getInstance() {
+        if (instance == null) {
+            instance = new Scheduler();
+        }
+        return instance;
+    }
+    
+    public void schedule(Runnable task, long delay) {
+        System.out.println("Task scheduled");
+    }
+}
+
+// ============================================
+// MAIN - Using all 20 singletons
+// ============================================
+class ClassicSingletonMain {
+    public static void main(String[] args) {
+        // Using all singletons
+        DatabaseConnection.getInstance().connect();
+        Logger.getInstance().log("Application started");
+        ConfigurationManager.getInstance().getConfig("db.url");
+        CacheManager.getInstance().put("key1", "value1");
+        ApplicationContext.getInstance().initialize();
+        
+        SessionManager.getInstance().createSession("user123");
+        FileManager.getInstance().readFile("/path/to/file");
+        SecurityManager.getInstance().authenticate("token123");
+        EventBus.getInstance().publish("user.login");
+        ThreadPoolManager.getInstance().execute(() -> System.out.println("Task"));
+        
+        MetricsCollector.getInstance().recordMetric("requests", 100.0);
+        EmailService.getInstance().sendEmail("user@test.com", "Welcome");
+        NotificationService.getInstance().notify("New message");
+        ApiClient.getInstance().get("/api/users");
+        ImageProcessor.getInstance().process("image.jpg");
+        
+        PaymentGateway.getInstance().processPayment(99.99);
+        SearchEngine.getInstance().search("java singleton");
+        AnalyticsService.getInstance().trackEvent("page_view");
+        ResourceManager.getInstance().allocate("memory");
+        Scheduler.getInstance().schedule(() -> System.out.println("Scheduled"), 1000);
+        
+        // Test singleton property
+        DatabaseConnection db1 = DatabaseConnection.getInstance();
+        DatabaseConnection db2 = DatabaseConnection.getInstance();
+        System.out.println("Same instance? " + (db1 == db2)); // Should be true
+    }
+}

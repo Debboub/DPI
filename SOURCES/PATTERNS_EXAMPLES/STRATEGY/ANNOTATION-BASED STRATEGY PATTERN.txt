@@ -1,0 +1,430 @@
+// ============================================
+// ANNOTATION-BASED STRATEGY PATTERN
+// Same 42 strategies with minimal code
+// ============================================
+
+package com.patterns.examples.strategy;
+
+import com.patterns.annotations.Strategy;
+import com.patterns.injectors.StrategyInjector;
+
+// -------------------- ALL INTERFACES --------------------
+interface CompressionStrategy { void compress(String file); }
+interface PaymentStrategy { void pay(double amount); }
+interface SortStrategy { void sort(int[] array); }
+interface EncryptionStrategy { String encrypt(String data); }
+interface ShippingStrategy { double calculateCost(double weight); }
+interface DiscountStrategy { double applyDiscount(double price); }
+interface LoggingStrategy { void log(String message); }
+interface ValidationStrategy { boolean validate(String input); }
+interface RoutingStrategy { String findRoute(String from, String to); }
+interface RenderStrategy { void render(String content); }
+interface CacheStrategy { void cache(String key, Object value); }
+interface NotificationStrategy { void send(String message); }
+interface SearchStrategy { int search(int[] array, int target); }
+interface AuthStrategy { boolean authenticate(String credentials); }
+
+// -------------------- COMPRESSION STRATEGIES --------------------
+@Strategy(value = "zip", target = CompressionStrategy.class)
+class ZipCompression implements CompressionStrategy {
+    private int level;
+    public ZipCompression(int level) { this.level = level; }
+    public ZipCompression() { this.level = 0; }
+    public void compress(String file) {
+        System.out.println("ZIP: " + file + " level " + level);
+    }
+}
+
+@Strategy(value = "rar", target = CompressionStrategy.class)
+class RarCompression implements CompressionStrategy {
+    public void compress(String file) {
+        System.out.println("RAR: " + file);
+    }
+}
+
+@Strategy(value = "gzip", target = CompressionStrategy.class)
+class GzipCompression implements CompressionStrategy {
+    public void compress(String file) {
+        System.out.println("GZIP: " + file);
+    }
+}
+
+// -------------------- PAYMENT STRATEGIES --------------------
+@Strategy(value = "creditcard", target = PaymentStrategy.class)
+class CreditCardPayment implements PaymentStrategy {
+    private String cardNumber;
+    public CreditCardPayment(String cardNumber) { this.cardNumber = cardNumber; }
+    public void pay(double amount) {
+        System.out.println("Credit Card: $" + amount);
+    }
+}
+
+@Strategy(value = "paypal", target = PaymentStrategy.class)
+class PayPalPayment implements PaymentStrategy {
+    private String email;
+    public PayPalPayment(String email) { this.email = email; }
+    public void pay(double amount) {
+        System.out.println("PayPal: $" + amount);
+    }
+}
+
+@Strategy(value = "bitcoin", target = PaymentStrategy.class)
+class BitcoinPayment implements PaymentStrategy {
+    public void pay(double amount) {
+        System.out.println("Bitcoin: $" + amount);
+    }
+}
+
+// -------------------- SORTING STRATEGIES --------------------
+@Strategy(value = "quicksort", target = SortStrategy.class)
+class QuickSort implements SortStrategy {
+    public void sort(int[] array) {
+        System.out.println("QuickSort applied");
+    }
+}
+
+@Strategy(value = "mergesort", target = SortStrategy.class)
+class MergeSort implements SortStrategy {
+    public void sort(int[] array) {
+        System.out.println("MergeSort applied");
+    }
+}
+
+@Strategy(value = "bubblesort", target = SortStrategy.class)
+class BubbleSort implements SortStrategy {
+    public void sort(int[] array) {
+        System.out.println("BubbleSort applied");
+    }
+}
+
+// -------------------- ENCRYPTION STRATEGIES --------------------
+@Strategy(value = "aes", target = EncryptionStrategy.class)
+class AESEncryption implements EncryptionStrategy {
+    public String encrypt(String data) {
+        return "AES:" + data;
+    }
+}
+
+@Strategy(value = "rsa", target = EncryptionStrategy.class)
+class RSAEncryption implements EncryptionStrategy {
+    public String encrypt(String data) {
+        return "RSA:" + data;
+    }
+}
+
+@Strategy(value = "des", target = EncryptionStrategy.class)
+class DESEncryption implements EncryptionStrategy {
+    public String encrypt(String data) {
+        return "DES:" + data;
+    }
+}
+
+// -------------------- SHIPPING STRATEGIES --------------------
+@Strategy(value = "standard", target = ShippingStrategy.class)
+class StandardShipping implements ShippingStrategy {
+    public double calculateCost(double weight) {
+        return weight * 2.0;
+    }
+}
+
+@Strategy(value = "express", target = ShippingStrategy.class)
+class ExpressShipping implements ShippingStrategy {
+    public double calculateCost(double weight) {
+        return weight * 5.0;
+    }
+}
+
+@Strategy(value = "overnight", target = ShippingStrategy.class)
+class OvernightShipping implements ShippingStrategy {
+    public double calculateCost(double weight) {
+        return weight * 10.0;
+    }
+}
+
+// -------------------- DISCOUNT STRATEGIES --------------------
+@Strategy(value = "none", target = DiscountStrategy.class)
+class NoDiscount implements DiscountStrategy {
+    public double applyDiscount(double price) {
+        return price;
+    }
+}
+
+@Strategy(value = "percentage", target = DiscountStrategy.class)
+class PercentageDiscount implements DiscountStrategy {
+    private double percentage;
+    public PercentageDiscount(double percentage) { this.percentage = percentage; }
+    public double applyDiscount(double price) {
+        return price * (1 - percentage / 100);
+    }
+}
+
+@Strategy(value = "fixed", target = DiscountStrategy.class)
+class FixedDiscount implements DiscountStrategy {
+    private double amount;
+    public FixedDiscount(double amount) { this.amount = amount; }
+    public double applyDiscount(double price) {
+        return Math.max(0, price - amount);
+    }
+}
+
+// -------------------- LOGGING STRATEGIES --------------------
+@Strategy(value = "console", target = LoggingStrategy.class)
+class ConsoleLogger implements LoggingStrategy {
+    public void log(String message) {
+        System.out.println("[CONSOLE] " + message);
+    }
+}
+
+@Strategy(value = "file", target = LoggingStrategy.class)
+class FileLogger implements LoggingStrategy {
+    public void log(String message) {
+        System.out.println("[FILE] " + message);
+    }
+}
+
+@Strategy(value = "database", target = LoggingStrategy.class)
+class DatabaseLogger implements LoggingStrategy {
+    public void log(String message) {
+        System.out.println("[DB] " + message);
+    }
+}
+
+// -------------------- VALIDATION STRATEGIES --------------------
+@Strategy(value = "email", target = ValidationStrategy.class)
+class EmailValidation implements ValidationStrategy {
+    public boolean validate(String input) {
+        return input.contains("@");
+    }
+}
+
+@Strategy(value = "phone", target = ValidationStrategy.class)
+class PhoneValidation implements ValidationStrategy {
+    public boolean validate(String input) {
+        return input.matches("\\d{10}");
+    }
+}
+
+@Strategy(value = "password", target = ValidationStrategy.class)
+class PasswordValidation implements ValidationStrategy {
+    public boolean validate(String input) {
+        return input.length() >= 8;
+    }
+}
+
+// -------------------- ROUTING STRATEGIES --------------------
+@Strategy(value = "shortest", target = RoutingStrategy.class)
+class ShortestRoute implements RoutingStrategy {
+    public String findRoute(String from, String to) {
+        return "Shortest: " + from + " -> " + to;
+    }
+}
+
+@Strategy(value = "fastest", target = RoutingStrategy.class)
+class FastestRoute implements RoutingStrategy {
+    public String findRoute(String from, String to) {
+        return "Fastest: " + from + " -> " + to;
+    }
+}
+
+@Strategy(value = "scenic", target = RoutingStrategy.class)
+class ScenicRoute implements RoutingStrategy {
+    public String findRoute(String from, String to) {
+        return "Scenic: " + from + " -> " + to;
+    }
+}
+
+// -------------------- RENDERING STRATEGIES --------------------
+@Strategy(value = "html", target = RenderStrategy.class)
+class HTMLRenderer implements RenderStrategy {
+    public void render(String content) {
+        System.out.println("<html>" + content + "</html>");
+    }
+}
+
+@Strategy(value = "markdown", target = RenderStrategy.class)
+class MarkdownRenderer implements RenderStrategy {
+    public void render(String content) {
+        System.out.println("# " + content);
+    }
+}
+
+@Strategy(value = "plaintext", target = RenderStrategy.class)
+class PlainTextRenderer implements RenderStrategy {
+    public void render(String content) {
+        System.out.println(content);
+    }
+}
+
+// -------------------- CACHE STRATEGIES --------------------
+@Strategy(value = "lru", target = CacheStrategy.class)
+class LRUCache implements CacheStrategy {
+    public void cache(String key, Object value) {
+        System.out.println("LRU caching: " + key);
+    }
+}
+
+@Strategy(value = "fifo", target = CacheStrategy.class)
+class FIFOCache implements CacheStrategy {
+    public void cache(String key, Object value) {
+        System.out.println("FIFO caching: " + key);
+    }
+}
+
+@Strategy(value = "lfu", target = CacheStrategy.class)
+class LFUCache implements CacheStrategy {
+    public void cache(String key, Object value) {
+        System.out.println("LFU caching: " + key);
+    }
+}
+
+// -------------------- NOTIFICATION STRATEGIES --------------------
+@Strategy(value = "email", target = NotificationStrategy.class)
+class EmailNotification implements NotificationStrategy {
+    public void send(String message) {
+        System.out.println("Email: " + message);
+    }
+}
+
+@Strategy(value = "sms", target = NotificationStrategy.class)
+class SMSNotification implements NotificationStrategy {
+    public void send(String message) {
+        System.out.println("SMS: " + message);
+    }
+}
+
+@Strategy(value = "push", target = NotificationStrategy.class)
+class PushNotification implements NotificationStrategy {
+    public void send(String message) {
+        System.out.println("Push: " + message);
+    }
+}
+
+// -------------------- SEARCH STRATEGIES --------------------
+@Strategy(value = "linear", target = SearchStrategy.class)
+class LinearSearch implements SearchStrategy {
+    public int search(int[] array, int target) {
+        System.out.println("Linear search");
+        return -1;
+    }
+}
+
+@Strategy(value = "binary", target = SearchStrategy.class)
+class BinarySearch implements SearchStrategy {
+    public int search(int[] array, int target) {
+        System.out.println("Binary search");
+        return -1;
+    }
+}
+
+@Strategy(value = "interpolation", target = SearchStrategy.class)
+class InterpolationSearch implements SearchStrategy {
+    public int search(int[] array, int target) {
+        System.out.println("Interpolation search");
+        return -1;
+    }
+}
+
+// -------------------- AUTHENTICATION STRATEGIES --------------------
+@Strategy(value = "basic", target = AuthStrategy.class)
+class BasicAuth implements AuthStrategy {
+    public boolean authenticate(String credentials) {
+        System.out.println("Basic auth");
+        return true;
+    }
+}
+
+@Strategy(value = "oauth2", target = AuthStrategy.class)
+class OAuth2Auth implements AuthStrategy {
+    public boolean authenticate(String credentials) {
+        System.out.println("OAuth2 auth");
+        return true;
+    }
+}
+
+@Strategy(value = "jwt", target = AuthStrategy.class)
+class JWTAuth implements AuthStrategy {
+    public boolean authenticate(String credentials) {
+        System.out.println("JWT auth");
+        return true;
+    }
+}
+
+// ============================================
+// MAIN - Using all 42 strategies
+// ============================================
+class AnnotationStrategyMain {
+    public static void main(String[] args) {
+        // Initialize ONCE for ALL strategies
+        StrategyInjector.init("com.patterns.examples.strategy");
+        
+        // 1. Compression (3 strategies)
+        StrategyInjector.getStrategy("zip", CompressionStrategy.class, 5).compress("file.zip");
+        StrategyInjector.getStrategy("rar", CompressionStrategy.class).compress("file.rar");
+        StrategyInjector.getStrategy("gzip", CompressionStrategy.class).compress("file.gz");
+        
+        // 2. Payment (3 strategies)
+        StrategyInjector.getStrategy("creditcard", PaymentStrategy.class, "1234").pay(100.0);
+        StrategyInjector.getStrategy("paypal", PaymentStrategy.class, "user@email.com").pay(200.0);
+        StrategyInjector.getStrategy("bitcoin", PaymentStrategy.class).pay(300.0);
+        
+        // 3. Sorting (3 strategies)
+        StrategyInjector.getStrategy("quicksort", SortStrategy.class).sort(new int[]{3,1,2});
+        StrategyInjector.getStrategy("mergesort", SortStrategy.class).sort(new int[]{5,2,8});
+        StrategyInjector.getStrategy("bubblesort", SortStrategy.class).sort(new int[]{9,1,4});
+        
+        // 4. Encryption (3 strategies)
+        StrategyInjector.getStrategy("aes", EncryptionStrategy.class).encrypt("secret");
+        StrategyInjector.getStrategy("rsa", EncryptionStrategy.class).encrypt("data");
+        StrategyInjector.getStrategy("des", EncryptionStrategy.class).encrypt("info");
+        
+        // 5. Shipping (3 strategies)
+        StrategyInjector.getStrategy("standard", ShippingStrategy.class).calculateCost(10.0);
+        StrategyInjector.getStrategy("express", ShippingStrategy.class).calculateCost(10.0);
+        StrategyInjector.getStrategy("overnight", ShippingStrategy.class).calculateCost(10.0);
+        
+        // 6. Discount (3 strategies)
+        StrategyInjector.getStrategy("none", DiscountStrategy.class).applyDiscount(100.0);
+        StrategyInjector.getStrategy("percentage", DiscountStrategy.class, 10.0).applyDiscount(100.0);
+        StrategyInjector.getStrategy("fixed", DiscountStrategy.class, 20.0).applyDiscount(100.0);
+        
+        // 7. Logging (3 strategies)
+        StrategyInjector.getStrategy("console", LoggingStrategy.class).log("Info");
+        StrategyInjector.getStrategy("file", LoggingStrategy.class).log("Warning");
+        StrategyInjector.getStrategy("database", LoggingStrategy.class).log("Error");
+        
+        // 8. Validation (3 strategies)
+        StrategyInjector.getStrategy("email", ValidationStrategy.class).validate("test@email.com");
+        StrategyInjector.getStrategy("phone", ValidationStrategy.class).validate("1234567890");
+        StrategyInjector.getStrategy("password", ValidationStrategy.class).validate("pass1234");
+        
+        // 9. Routing (3 strategies)
+        StrategyInjector.getStrategy("shortest", RoutingStrategy.class).findRoute("A", "B");
+        StrategyInjector.getStrategy("fastest", RoutingStrategy.class).findRoute("A", "B");
+        StrategyInjector.getStrategy("scenic", RoutingStrategy.class).findRoute("A", "B");
+        
+        // 10. Rendering (3 strategies)
+        StrategyInjector.getStrategy("html", RenderStrategy.class).render("Hello");
+        StrategyInjector.getStrategy("markdown", RenderStrategy.class).render("Hello");
+        StrategyInjector.getStrategy("plaintext", RenderStrategy.class).render("Hello");
+        
+        // 11. Cache (3 strategies)
+        StrategyInjector.getStrategy("lru", CacheStrategy.class).cache("key1", "value1");
+        StrategyInjector.getStrategy("fifo", CacheStrategy.class).cache("key2", "value2");
+        StrategyInjector.getStrategy("lfu", CacheStrategy.class).cache("key3", "value3");
+        
+        // 12. Notification (3 strategies)
+        StrategyInjector.getStrategy("email", NotificationStrategy.class).send("Message");
+        StrategyInjector.getStrategy("sms", NotificationStrategy.class).send("Alert");
+        StrategyInjector.getStrategy("push", NotificationStrategy.class).send("Update");
+        
+        // 13. Search (3 strategies)
+        StrategyInjector.getStrategy("linear", SearchStrategy.class).search(new int[]{1,2,3}, 2);
+        StrategyInjector.getStrategy("binary", SearchStrategy.class).search(new int[]{1,2,3}, 2);
+        StrategyInjector.getStrategy("interpolation", SearchStrategy.class).search(new int[]{1,2,3}, 2);
+        
+        // 14. Authentication (3 strategies)
+        StrategyInjector.getStrategy("basic", AuthStrategy.class).authenticate("user:pass");
+        StrategyInjector.getStrategy("oauth2", AuthStrategy.class).authenticate("token");
+        StrategyInjector.getStrategy("jwt", AuthStrategy.class).authenticate("jwt-token");
+    }
+}
